@@ -1,0 +1,13 @@
+{
+  "host": "127.0.0.1",
+  "port": 8080,
+  "email_subject": "Your saved KCC career pathways",
+  "smtp": {
+    "host": "",
+    "port": 587,
+    "use_ssl": false,
+    "username": "",
+    "from_name": "KCC Career Pathways Kiosk",
+    "from_address": ""
+  }
+}

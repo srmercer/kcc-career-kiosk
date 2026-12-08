@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>KCC Career Pathways</title>
+<style>
+  :root {
+    --brand: #0b3d6e;       /* main color - change to match KCC branding */
+    --brand-dark: #072a4d;
+    --accent: #f2a900;      /* highlight color */
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1d2733;
+    --muted: #5b6878;
+    --line: #dde3ea;
+    --ok: #1d7a46;
+    --err: #b3261e;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text);
+    font-size: 18px; line-height: 1.45; user-select: none; -webkit-user-select: none; overflow: hidden;
+  }
+  input { user-select: text; -webkit-user-select: text; }
+  button { font: inherit; cursor: pointer; border: 0; }
+  .screen { display: none; height: 100%; flex-direction: column; }
+  .screen.active { display: flex; }
+  .scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px; }
+
+  /* Top bar */
+  .bar { background: var(--brand); color: #fff; display: flex; align-items: center; gap: 12px; padding: 14px 20px; min-height: 72px; }
+  .bar h1 { font-size: 22px; margin: 0; flex: 1; font-weight: 600; }
+  .bar .hi { opacity: .85; font-size: 16px; }
+  .btn { border-radius: 12px; padding: 14px 22px; font-weight: 600; font-size: 18px; min-height: 52px; }
+  .btn-primary { background: var(--accent); color: #1d1d1d; }
+  .btn-light { background: rgba(255,255,255,.15); color: #fff; }
+  .btn-outline { background: #fff; color: var(--brand); border: 2px solid var(--brand); }
+  .btn:active { transform: scale(.97); }
+  .btn[disabled] { opacity: .5; }
+  .count { display: inline-block; min-width: 26px; padding: 0 7px; margin-left: 6px; border-radius: 13px; background: var(--accent); color: #1d1d1d; font-size: 15px; text-align: center; }
+
+  /* Welcome */
+  #welcome { background: linear-gradient(160deg, var(--brand) 0%, var(--brand-dark) 100%); color: #fff; }
+  #welcome .scroll { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  #welcome h2 { font-size: 40px; margin: 0 0 6px; line-height: 1.15; }
+  #welcome .tag { font-size: 22px; color: var(--accent); margin: 0 0 30px; font-weight: 600; }
+  .form { background: #fff; color: var(--text); border-radius: 18px; padding: 28px; width: 100%; max-width: 520px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .form label { display: block; font-weight: 600; margin: 0 0 6px; }
+  .form input { width: 100%; font-size: 20px; padding: 14px; border: 2px solid var(--line); border-radius: 10px; margin-bottom: 18px; }
+  .form input:focus { outline: none; border-color: var(--brand); }
+  .form .btn { width: 100%; }
+  .note { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+  .error { color: var(--err); font-weight: 600; min-height: 24px; margin: -6px 0 10px; }
+
+  /* Pathway grid */
+  .intro { max-width: 900px; margin: 0 auto 20px; }
+  .intro h2 { margin: 0 0 4px; font-size: 28px; }
+  .intro p { margin: 0; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; max-width: 900px; margin: 0 auto; }
+  .card { background: var(--card); border-radius: 16px; padding: 22px; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.08); border-top: 6px solid var(--brand); display: flex; flex-direction: column; gap: 8px; min-height: 190px; }
+  .card:active { transform: scale(.98); }
+  .card svg { width: 44px; height: 44px; color: var(--brand); }
+  .card h3 { margin: 0; font-size: 22px; color: var(--brand); }
+  .card .sub { color: var(--muted); font-size: 15px; }
+  .card .more { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--brand); }
+
+  /* Pathway detail */
+  .detail { max-width: 860px; margin: 0 auto; }
+  .detail .lead { font-size: 20px; background: #fff; border-left: 6px solid var(--accent); padding: 16px 20px; border-radius: 10px; margin: 0 0 22px; }
+  .group h4 { margin: 22px 0 8px; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .prog { width: 100%; display: flex; align-items: center; gap: 14px; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; text-align: left; }
+  .prog .name { flex: 1; font-weight: 600; }
+  .prog .cred { display: block; font-weight: 400; font-size: 15px; color: var(--muted); }
+  .prog .save { flex: none; padding: 8px 14px; border-radius: 20px; background: #eef2f6; color: var(--brand); font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .prog.saved { border-color: var(--ok); background: #f1f9f4; }
+  .prog.saved .save { background: var(--ok); color: #fff; }
+
+  /* My list */
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  .list-actions { position: sticky; bottom: 0; background: var(--bg); padding: 16px 0 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .list-actions .btn { flex: 1; }
+  .status { margin-top: 10px; font-weight: 600; }
+
+  /* Done */
+  #done .scroll { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #done .big { font-size: 64px; color: var(--ok); }
+  #done h2 { font-size: 34px; margin: 10px 0; }
+
+  /* Idle overlay */
+  #idle { position: fixed; inset: 0; background: rgba(7, 42, 77, .85); display: none; align-items: center; justify-content: center; z-index: 10; }
+  #idle.show { display: flex; }
+  #idle .box { background: #fff; border-radius: 18px; padding: 32px; text-align: center; max-width: 420px; }
+  #idle h2 { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Welcome + sign in -->
+<section id="welcome" class="screen active">
+  <div class="scroll">
+    <h2 id="college-name">Kankakee Community College</h2>
+    <p class="tag">Find your career path</p>
+    <form class="form" id="signin-form" autocomplete="off">
+      <label for="name">Your name</label>
+      <input id="name" maxlength="60" autocapitalize="words" placeholder="First and last name">
+      <label for="email">Your email</label>
+      <input id="email" type="email" maxlength="120" autocapitalize="none" placeholder="you@example.com">
+      <div class="error" id="signin-error"></div>
+      <button class="btn btn-primary" type="submit">Start exploring</button>
+      <p class="note">We'll only use your email to send you the programs you save.</p>
+    </form>
+  </div>
+</section>
+
+<!-- 2. Career pathways -->
+<section id="home" class="screen">
+  <div class="bar">
+    <h1>Career Pathways</h1>
+    <span class="hi" id="hi"></span>
+    <button class="btn btn-light" data-go="list">My list<span class="count" id="count1">0</span></button>
+    <button class="btn btn-light" data-action="finish">Done</button>
+  </div>
+  <div class="scroll">
+    <div class="intro">
+      <h2>Tap a pathway to explore</h2>
+      <p>Save the programs you like, then email the list to yourself.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- 3. Pathway detail -->
+<section id="pathway" class="screen">
+  <div class="bar">
+    <button class="btn btn-light" data-go="home">&#8592; Back</button>
+    <h1 id="p-title"></h1>
+    <button class="btn btn-light" data-go="list">My list<span class="count" id="count2">0</span></button>
+  </div>
+  <div class="scroll"><div class="detail" id="p-body"></div></div>
+</section>
+
+<!-- 4. My list -->
+<section id="list" class="screen">
+  <div class="bar">
+    <button class="btn btn-light" data-go="home">&#8592; Keep exploring</button>
+    <h1>My list</h1>
+  </div>
+  <div class="scroll"><div class="detail">
+    <div id="list-body"></div>
+    <div class="list-actions">
+      <button class="btn btn-primary" id="send-btn">Email my list</button>
+    </div>
+    <div class="status" id="send-status"></div>
+  </div></div>
+</section>
+
+<!-- 5. Done -->
+<section id="done" class="screen">
+  <div class="scroll">
+    <div class="big">&#10003;</div>
+    <h2 id="done-title">Your list is on its way!</h2>
+    <p id="done-text"></p>
+    <button class="btn btn-outline" data-action="reset">Start over</button>
+  </div>
+</section>
+
+<div id="idle"><div class="box">
+  <h2>Are you still there?</h2>
+  <p>This screen will reset in <b id="idle-secs">15</b> seconds.</p>
+  <button class="btn btn-primary" id="still-here">I'm still here</button>
+</div></div>
+
+<script>
+var ICONS = {
+  palette: '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.9 1.4-1.8-.3-1 .4-2.2 1.6-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10.5" cy="7" r="1.3"/><circle cx="15" cy="7.5" r="1.3"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  hands: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11h6M12 8v6"/>',
+  heart: '<path d="M3 12h4l2-4 3 8 2-4h7"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'
+};
+function icon(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.compass) + '</svg>';
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function $(id) { return document.getElementById(id); }
+
+var DATA = null;
+var visitor = { name: '', email: '' };
+var saved = [];             // program slugs, in the order saved
+var lookup = {};            // slug -> {pathway, name, cred}
+
+function show(id) {
+  var screens = document.querySelectorAll('.screen');
+  for (var i = 0; i < screens.length; i++) screens[i].classList.toggle('active', screens[i].id === id);
+  var s = document.querySelector('#' + id + ' .scroll');
+  if (s) s.scrollTop = 0;
+  if (id === 'list') renderList();
+}
+
+function updateCounts() {
+  $('count1').textContent = saved.length;
+  $('count2').textContent = saved.length;
+}
+
+function renderGrid() {
+  var html = '';
+  DATA.pathways.forEach(function (p) {
+    var n = 0;
+    p.groups.forEach(function (g) { n += g.programs.length; });
+    html += '<button class="card" data-pathway="' + p.id + '">' + icon(p.icon) +
+      '<h3>' + esc(p.name) + '</h3><div class="sub">' + esc(p.subtitle) + '</div>' +
+      '<div class="more">' + n + ' program' + (n === 1 ? '' : 's') + ' &rarr;</div></button>';
+  });
+  $('grid').innerHTML = html;
+}
+
+function progRow(slug, name, cred) {
+  var on = saved.indexOf(slug) >= 0;
+  return '<button class="prog' + (on ? ' saved' : '') + '" data-slug="' + slug + '">' +
+    '<span class="name">' + esc(name) + '<span class="cred">' + esc(cred) + '</span></span>' +
+    '<span class="save">' + (on ? '&#10003; Saved' : '+ Save') + '</span></button>';
+}
+
+function openPathway(id) {
+  var p = DATA.pathways.filter(function (x) { return x.id === id; })[0];
+  $('p-title').textContent = p.name;
+  var html = '<p class="lead">' + esc(p.description) + '</p>';
+  p.groups.forEach(function (g) {
+    html += '<div class="group"><h4>' + esc(g.name) + '</h4>';
+    g.programs.forEach(function (pr) { html += progRow(pr[2], pr[0], pr[1]); });
+    html += '</div>';
+  });
+  $('p-body').innerHTML = html;
+  show('pathway');
+}
+
+function toggle(btn) {
+  var slug = btn.getAttribute('data-slug');
+  var i = saved.indexOf(slug);
+  if (i >= 0) saved.splice(i, 1); else saved.push(slug);
+  var on = i < 0;
+  btn.classList.toggle('saved', on);
+  btn.querySelector('.save').innerHTML = on ? '&#10003; Saved' : '+ Save';
+  updateCounts();
+}
+
+function renderList() {
+  $('send-status').textContent = '';
+  if (!saved.length) {
+    $('list-body').innerHTML = '<p class="empty">You haven\'t saved any programs yet.<br>Tap a pathway, then tap <b>+ Save</b> on programs you like.</p>';
+    $('send-btn').disabled = true;
+    return;
+  }
+  $('send-btn').disabled = false;
+  $('send-btn').textContent = 'Email my list to ' + visitor.email;
+  var groups = {};
+  var order = [];
+  saved.forEach(function (slug) {
+    var p = lookup[slug];
+    if (!groups[p.pathway]) { groups[p.pathway] = []; order.push(p.pathway); }
+    groups[p.pathway].push(progRow(slug, p.name, p.cred));
+  });
+  var html = '<p class="lead">Tap a program to remove it. When you\'re ready, email the list to yourself.</p>';
+  order.forEach(function (name) { html += '<div class="group"><h4>' + esc(name) + '</h4>' + groups[name].join('') + '</div>'; });
+  $('list-body').innerHTML = html;
+}
+
+function post(url, body) {
+  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Server error.' }; }); })
+    .catch(function () { return { ok: false, error: 'Can\'t reach the kiosk server. Please ask a staff member.' }; });
+}
+
+$('signin-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = $('name').value.trim();
+  var email = $('email').value.trim();
+  if (name.length < 2) { $('signin-error').textContent = 'Please enter your name.'; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { $('signin-error').textContent = 'Please check your email address.'; return; }
+  $('signin-error').textContent = '';
+  document.activeElement.blur();
+  post('/api/signin', { name: name, email: email }).then(function (r) {
+    if (!r.ok) { $('signin-error').textContent = r.error; return; }
+    visitor = { name: name, email: email };
+    $('hi').textContent = 'Hi, ' + name.split(' ')[0];
+    show('home');
+  });
+});
+
+$('send-btn').addEventListener('click', function () {
+  var btn = this;
+  btn.disabled = true;
+  $('send-status').style.color = 'var(--muted)';
+  $('send-status').textContent = 'Sending...';
+  post('/api/email', { name: visitor.name, email: visitor.email, programs: saved }).then(function (r) {
+    btn.disabled = false;
+    if (!r.ok) { $('send-status').style.color = 'var(--err)'; $('send-status').textContent = r.error; return; }
+    if (r.mode === 'sent') {
+      $('done-title').textContent = 'Your list is on its way!';
+      $('done-text').textContent = 'Check ' + visitor.email + ' in a few minutes. Look in your spam folder if you don\'t see it.';
+    } else {
+      $('done-title').textContent = 'Your list was saved!';
+      $('done-text').textContent = 'We\'ll email it to ' + visitor.email + ' soon.';
+    }
+    show('done');
+    resetTimer = setTimeout(reset, 15000);
+  });
+});
+
+var resetTimer = null;
+function reset() {
+  clearTimeout(resetTimer);
+  visitor = { name: '', email: '' };
+  saved = [];
+  updateCounts();
+  $('name').value = '';
+  $('email').value = '';
+  $('signin-error').textContent = '';
+  hideIdle();
+  show('welcome');
+}
+
+/* Navigation clicks */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-go],[data-action],[data-pathway],[data-slug]');
+  if (!t) return;
+  if (t.hasAttribute('data-go')) show(t.getAttribute('data-go'));
+  else if (t.hasAttribute('data-pathway')) openPathway(t.getAttribute('data-pathway'));
+  else if (t.hasAttribute('data-slug')) {
+    toggle(t);
+    if ($('list').classList.contains('active')) renderList();
+  }
+  else if (t.getAttribute('data-action') === 'reset') reset();
+  else if (t.getAttribute('data-action') === 'finish') {
+    if (saved.length) show('list'); else reset();
+  }
+});
+
+/* Idle timeout: after 90 s of no touches, warn for 15 s, then reset */
+var IDLE_MS = 90000, WARN_SECS = 15, idleTimer = null, warnTimer = null, warnLeft = 0;
+function hideIdle() { $('idle').classList.remove('show'); clearInterval(warnTimer); }
+function activity() {
+  clearTimeout(idleTimer);
+  if ($('welcome').classList.contains('active') && !$('name').value && !$('email').value) return;
+  idleTimer = setTimeout(function () {
+    warnLeft = WARN_SECS;
+    $('idle-secs').textContent = warnLeft;
+    $('idle').classList.add('show');
+    warnTimer = setInterval(function () {
+      warnLeft -= 1;
+      $('idle-secs').textContent = warnLeft;
+      if (warnLeft <= 0) reset();
+    }, 1000);
+  }, IDLE_MS);
+}
+['touchstart', 'mousedown', 'keydown', 'scroll'].forEach(function (ev) { document.addEventListener(ev, activity, true); });
+$('still-here').addEventListener('click', function () { hideIdle(); activity(); });
+
+/* Load programs */
+fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
+  DATA = d;
+  $('college-name').textContent = d.college.name;
+  d.pathways.forEach(function (p) {
+    p.groups.forEach(function (g) {
+      g.programs.forEach(function (pr) { lookup[pr[2]] = { pathway: p.name, name: pr[0], cred: pr[1] }; });
+    });
+  });
+  renderGrid();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+{
+  "college": {
+    "name": "Kankakee Community College",
+    "tagline": "Get ahead. Get started at KCC.",
+    "phone": "815-802-8100",
+    "address": "100 College Drive, Kankakee, IL 60901",
+    "links": [
+      ["Apply to KCC", "https://apply.kcc.edu"],
+      ["Request information", "https://info.kcc.edu"],
+      ["Schedule a visit", "https://visit.kcc.edu"],
+      ["Career Coach (jobs and pay in the area)", "https://kcc.lightcastcc.com/?radius=50%20miles&region=Kankakee%20County%20-%2050%20Mile%20Radius"],
+      ["All programs", "https://www.kcc.edu/academics/"]
+    ]
+  },
+  "pathways": [
+    {
+      "id": "arts-and-culture",
+      "name": "Arts & Culture",
+      "subtitle": "Fine Arts & Design",
+      "icon": "palette",
+      "description": "For students drawn to art, design, history and the study of human society and culture. These programs suit people who like to think outside the box when solving problems.",
+      "groups": [
+        { "name": "Programs", "programs": [
+          ["Art", "AFA (Transfer)", "art-afa"],
+          ["Visual Arts: Sample Transfer Plan", "AA (Transfer)", "visual-arts-aa"],
+          ["History: Sample Transfer Plan", "AA (Transfer)", "history-aa"]
+        ]}
+      ]
+    },
+    {
+      "id": "business-and-communication",
+      "name": "Business & Communication",
+      "subtitle": "Business, Marketing & Communication",
+      "icon": "briefcase",
+      "description": "Builds strong written and verbal communication skills. For students who value teamwork, problem solving, managing, working with numbers and data, and working with people.",
+      "groups": [
+        { "name": "Transfer degrees", "programs": [
+          ["Business: Sample Transfer Plan", "AS (Transfer)", "business-as"],
+          ["Mass Communication: Sample Transfer Plan", "AA (Transfer)", "mass-communication-aa"],
+          ["English: Sample Transfer Plan", "AA (Transfer)", "english-aa"]
+        ]},
+        { "name": "Career degrees and certificates", "programs": [
+          ["Business", "AAS", "business-aas"],
+          ["Business", "Advanced Certificate", "business-advanced-certificate"],
+          ["Business", "Certificate", "business-certificate"],
+          ["Business Management", "Certificate", "business-management-certificate"],
+          ["Business Marketing", "Certificate", "business-marketing-certificate"],
+          ["Accounting I", "Certificate", "accounting-i-certificate"],
+          ["Accounting II", "Certificate", "accounting-ii-certificate"],
+          ["Entrepreneurship", "Certificate", "entrepreneurship-certificate"],
+          ["Hospitality Operations", "Certificate", "hospitality-operations-certificate"],
+          ["Human Resource Management", "Certificate", "human-resource-management-certificate"],
+          ["Global Supply Chain", "Certificate", "global-supply-chain-certificate"],
+          ["Supply Chain Management", "Certificate", "supply-chain-management-certificate"]
+        ]}
+      ]
+    },
+    {
+      "id": "general",
+      "name": "Exploration",
+      "subtitle": "General Studies & Transfer",
+      "icon": "compass",
+      "description": "For students who haven't chosen a program yet, want a general studies degree, or plan to transfer to a four-year school for a bachelor's degree. Exploration courses introduce different subjects to help you decide.",
+      "groups": [
+        { "name": "Programs", "programs": [
+          ["General Transfer", "AA (Transfer)", "general-transfer-aa"],
+          ["General Transfer", "AS (Transfer)", "general-transfer-as"],
+          ["General Studies", "AGS", "general-studies-ags"],
+          ["General Education Core Curriculum (GECC)", "Certificate", "gecc-certificate"]
+        ]}
+      ]
+    },
+    {
+      "id": "helping-professions",
+      "name": "Helping Professions",
+      "subtitle": "Human Service & Social Science",
+      "icon": "hands",
+      "description": "For students who enjoy helping others. These careers support people's physical, emotional and intellectual well-being through counseling, social work, public safety or education.",
+      "groups": [
+        { "name": "Transfer degrees", "programs": [
+          ["Political Science: Sample Transfer Plan", "AA (Transfer)", "political-science-aa"],
+          ["Psychology: Sample Transfer Plan", "AA (Transfer)", "psychology-aa"],
+          ["Sociology: Sample Transfer Plan", "AA (Transfer)", "sociology-aa"],
+          ["Secondary Education: Sample Transfer Plan", "AA (Transfer)", "secondary-education-aa"],
+          ["Elementary Education: Sample Transfer Plan", "AA (Transfer)", "elementary-education-aa"],
+          ["Criminal Justice: Sample Transfer Plan", "AA (Transfer)", "criminal-justice-aa"]
+        ]},
+        { "name": "Early childhood and education", "programs": [
+          ["Early Childhood Education", "AAS", "early-childhood-education-aas"],
+          ["Early Childhood Education", "Advanced Certificate", "early-childhood-education-advanced-certificate"],
+          ["Early Childhood Education - Director/Administrator Option", "AAS", "early-childhood-education-director-administrator-option-aas"],
+          ["Early Childhood Education Level Two Credential", "Certificate", "early-childhood-education-level-two-credential-certificate"],
+          ["Early Childhood Education Level Two Transfer Pathway", "Certificate", "early-childhood-education-level-two-transfer-pathway"],
+          ["Early Childhood Education Level Three Credential", "Certificate", "early-childhood-education-level-three-credential-certificate"],
+          ["Early Childhood Education Level Three Transfer Pathway", "Certificate", "early-childhood-education-level-three-transfer-pathway"],
+          ["Early Childhood Education Level Four Credential", "Certificate", "early-childhood-education-level-four-credential-certificate"],
+          ["Early Childhood Education Level Four Transfer Pathway", "Certificate", "early-childhood-education-level-four-transfer-pathway"],
+          ["Early Childhood Education Infant - Toddler Level", "Certificate", "early-childhood-education-infant-toddler-level-certificate"],
+          ["Paraprofessional Educator/Teacher's Aide", "AAS", "paraprofessional-educator-teachers-aide-aas"],
+          ["Paraprofessional Educator/Teacher's Aide", "Advanced Certificate", "paraprofessional-educator-teachers-aide-advanced-certificate"]
+        ]},
+        { "name": "Mental health", "programs": [
+          ["Mental Health Technician", "Certificate", "mental-health-technician-certificate"]
+        ]},
+        { "name": "Law enforcement and security", "programs": [
+          ["Law Enforcement", "AAS", "law-enforcement-aas"],
+          ["Law Enforcement", "Advanced Certificate", "law-enforcement-advanced-certificate"],
+          ["Basic Law Enforcement Principles", "Certificate", "basic-law-enforcement-principles-certificate"],
+          ["Laws and Evidentiary Procedures", "Certificate", "laws-and-evidentiary-procedures-certificate"],
+          ["Relationships and Juveniles", "Certificate", "relationships-and-juveniles-certificate"],
+          ["Crime, Criminals, and Corrections", "Certificate", "crime-criminals-and-corrections-certificate"],
+          ["Investigation and Organization", "Certificate", "investigation-and-organization-certificate"],
+          ["Private Security", "Certificate", "private-security-certificate"]
+        ]}
+      ]
+    },
+    {
+      "id": "medical-professions",
+      "name": "Medical Professions",
+      "subtitle": "Health Science",
+      "icon": "heart",
+      "description": "For students who want to help people live better, safer and healthier lives. These programs give hands-on training and experience to be job-ready for the healthcare industry.",
+      "groups": [
+        { "name": "Transfer degree", "programs": [
+          ["Exercise Science: Sample Transfer Plan", "AA (Transfer)", "exercise-science-aa"]
+        ]},
+        { "name": "Nursing", "programs": [
+          ["Registered Nursing", "AAS", "registered-nursing-aas"],
+          ["Registered Nursing - Advanced Placement", "AAS", "registered-nursing-advanced-placement-aas"],
+          ["Practical Nursing", "Advanced Certificate", "practical-nursing-advanced-certificate"],
+          ["Practical Nursing - Advanced Placement", "Advanced Certificate", "practical-nursing-advanced-placement-certificate"],
+          ["Certified Nursing Assistant", "Certificate", "certified-nursing-assistant-certificate"],
+          ["Healthcare Assistant", "Certificate", "healthcare-assistant-certificate"]
+        ]},
+        { "name": "Laboratory", "programs": [
+          ["Medical Laboratory Technology", "AAS", "medical-laboratory-technology-aas"],
+          ["Medical Laboratory Technology Advanced Placement Sequence (Option 1)", "AAS", "medical-laboratory-technology-advanced-placement-sequence-option-1-aas"],
+          ["Medical Laboratory Assistant", "Certificate", "medical-laboratory-assistant-certificate"],
+          ["Phlebotomy", "Certificate", "phlebotomy-certificate"]
+        ]},
+        { "name": "Emergency medical services", "programs": [
+          ["Paramedic", "AAS", "paramedic-aas"],
+          ["Emergency Medical Technician - Paramedic (EMT-P)", "Advanced Certificate", "emergency-medical-technician-paramedic-emt-p-advanced-certificate"],
+          ["Emergency Medical Technician - Basic (EMT-B)", "Certificate", "emergency-medical-technician-basic-emt-b-certificate"]
+        ]},
+        { "name": "Therapy and imaging", "programs": [
+          ["Physical Therapist Assistant", "AAS", "physical-therapist-assistant-aas"],
+          ["Radiography", "AAS", "radiography-aas"],
+          ["Respiratory Therapist", "AAS", "respiratory-therapist-aas"],
+          ["Respiratory Therapist, Advanced Placement Sequence", "AAS", "respiratory-therapist-advanced-placement-sequence"]
+        ]}
+      ]
+    },
+    {
+      "id": "stem",
+      "name": "STEM",
+      "subtitle": "Science, Technology, Engineering & Math",
+      "icon": "gear",
+      "description": "For students who are curious about how things work. Hands-on courses apply theory using critical thinking and creative problem solving across the physical, life and mechanical sciences.",
+      "groups": [
+        { "name": "Transfer degrees", "programs": [
+          ["Engineering", "AES (Transfer)", "engineering-aes"],
+          ["Biological Sciences: Sample Transfer Plan", "AS (Transfer)", "biological-sciences-as"],
+          ["Mathematics: Sample Transfer Plan", "AS (Transfer)", "mathematics-as"],
+          ["Agriculture: Sample Transfer Plan", "AS (Transfer)", "agriculture-as"],
+          ["Chemistry: Sample Transfer Plan", "AS (Transfer)", "chemistry-as"],
+          ["Physics: Sample Transfer Plan", "AS (Transfer)", "physics-as"]
+        ]},
+        { "name": "Agriculture & horticulture", "programs": [
+          ["Agri-Hort Technology", "AAS", "agri-hort-technology-aas"],
+          ["Agriculture", "Advanced Certificate", "agriculture-advanced-certificate"],
+          ["Horticulture", "Advanced Certificate", "horticulture-advanced-certificate"],
+          ["Agriculture", "Certificate", "agriculture-certificate"],
+          ["Horticulture", "Certificate", "horticulture-certificate"],
+          ["Local Foods", "Certificate", "local-foods-certificate"]
+        ]},
+        { "name": "Air conditioning & refrigeration", "programs": [
+          ["Air Conditioning and Refrigeration", "AAS", "air-conditioning-and-refrigeration-aas"],
+          ["Air Conditioning and Refrigeration", "Certificate", "air-conditioning-and-refrigeration-certificate"],
+          ["Energy Audit", "Advanced Certificate", "energy-audit-advanced-certificate"],
+          ["Energy Audit Flow", "Certificate", "energy-audit-flow-certificate"],
+          ["Energy Audit", "Certificate", "energy-audit-certificate"],
+          ["General Technician", "Certificate", "general-technician-certificate"],
+          ["Heating Systems", "Certificate", "heating-systems-certificate"],
+          ["HVAC/R Service", "Advanced Certificate", "hvac-r-service-advanced-certificate"]
+        ]},
+        { "name": "Automotive technology", "programs": [
+          ["Automotive Technology", "AAS", "automotive-technology-aas"],
+          ["Automotive Technology", "Advanced Certificate", "automotive-technology-advanced-certificate"],
+          ["Advanced Drivetrains-Powertrains", "Certificate", "advanced-drivetrains-powertrains-certificate"],
+          ["Automotive Heating and Air Conditioning", "Certificate", "automotive-heating-and-air-conditioning-certificate"],
+          ["Brakes and Alignment", "Certificate", "brakes-and-alignment-certificate"],
+          ["Drivelines", "Certificate", "drivelines-certificate"],
+          ["Diesel Mechanic", "Certificate", "diesel-mechanic-certificate"],
+          ["Auto/Diesel Mechanic", "Certificate", "auto-diesel-mechanic-certificate"],
+          ["Electrified Vehicle I", "Certificate", "electrified-vehicle-i"]
+        ]},
+        { "name": "Computer graphic technology", "programs": [
+          ["Computer Graphic Technology", "AAS", "computer-graphic-technology-aas"],
+          ["Computer Graphic Technology", "Advanced Certificate", "computer-graphic-technology-advanced-certificate"],
+          ["Computer Graphic Technology", "Certificate I", "computer-graphic-technology-certificate-i"],
+          ["Computer Graphic Technology", "Certificate II", "computer-graphic-technology-certificate-ii"]
+        ]},
+        { "name": "Electrical engineering technology", "programs": [
+          ["Electrical Engineering Technology", "AAS", "electrical-engineering-technology-aas"],
+          ["Electronic Technician", "Certificate", "electronic-technician-certificate"],
+          ["Industrial Electrical Engineering Technology", "Advanced Certificate", "industrial-electrical-engineering-technology-advanced-certificate"],
+          ["Industrial Motor Control", "Certificate", "industrial-motor-control-certificate"],
+          ["Instrumentation and Process Control", "Advanced Certificate", "instrumentation-and-process-control-advanced-certificate"],
+          ["Pneumatic and Hydraulic Power", "Certificate", "pneumatic-and-hydraulic-power-certificate"],
+          ["Programmable Logic Controllers", "Certificate", "programmable-logic-controllers-certificate"],
+          ["Residential and Industrial Wiring", "Certificate", "residential-and-industrial-wiring-certificate"],
+          ["Small-Wind Technology", "Certificate", "small-wind-technology-certificate"],
+          ["Solar-Photovoltaic Technology", "Certificate", "solar-photovoltaic-technology-certificate"],
+          ["Solar-Thermal Technology", "Certificate", "solar-thermal-technology-certificate"]
+        ]},
+        { "name": "Information technology", "programs": [
+          ["Information Technology", "AAS", "information-technology-aas"],
+          ["Information Technology Specialist", "Advanced Certificate", "information-technology-specialist-advanced-certificate"],
+          ["Information Technology Professional", "Certificate", "information-technology-professional-certificate"],
+          ["Interactive Web Developer", "Certificate", "interactive-web-developer-certificate"],
+          ["Java Software Developer", "Certificate", "java-software-developer-certificate"],
+          ["PC Support Technician", "Certificate", "pc-support-technician-certificate"],
+          ["AI Analysis", "Certificate", "ai-analysis"],
+          ["AI for the Workplace", "Certificate", "ai-for-the-workplace"]
+        ]},
+        { "name": "Manufacturing technology", "programs": [
+          ["Manufacturing Technology", "AAS", "manufacturing-technology-aas"],
+          ["Machine Tool Technology", "Advanced Certificate", "machine-tool-technology-advanced-certificate"],
+          ["Millwright", "Advanced Certificate", "millwright-advanced-certificate"],
+          ["Manufacturing Industrial Maintenance II", "Advanced Certificate", "manufacturing-industrial-maintenance-ii-advanced-certificate"],
+          ["Intermediate Manufacturing Industrial Maintenance", "Advanced Certificate", "intermediate-manufacturing-industrial-maintenance-advanced-certificate"],
+          ["Manufacturing Industrial Maintenance I", "Certificate", "manufacturing-industrial-maintenance-i-certificate"],
+          ["Basic Manufacturing Industrial Maintenance", "Certificate", "basic-manufacturing-industrial-maintenance-certificate"],
+          ["Manufacturing Production", "Certificate", "manufacturing-production-certificate"],
+          ["Process Technology Solutions", "Certificate", "process-technology-solutions-certificate"],
+          ["Manufacturing Machine Tool II", "Advanced Certificate", "manufacturing-machine-tool-ii-advanced-certificate"],
+          ["Intermediate Manufacturing Machine Tool", "Advanced Certificate", "intermediate-manufacturing-machine-tool-advanced-certificate"],
+          ["Manufacturing Technology: Machine Tool I", "Certificate", "manufacturing-technology-machine-tool-i-certificate"],
+          ["Basic Manufacturing Machine Tool", "Certificate", "basic-manufacturing-machine-tool-certificate"],
+          ["Manufacturing Transportation, Warehousing, Distribution and Logistics II", "Advanced Certificate", "manufacturing-transportation-warehousing-distribution-and-logistics-ii-advanced-certificate"],
+          ["Intermediate Manufacturing TWDL", "Advanced Certificate", "intermediate-manufacturing-twdl-advanced-certificate"],
+          ["Manufacturing Transportation, Warehousing, Distribution and Logistics I", "Certificate", "manufacturing-transportation-warehousing-distribution-and-logistics-i-certificate"],
+          ["Basic Manufacturing TWDL", "Certificate", "basic-manufacturing-twdl-certificate"],
+          ["Manufacturing Logistics", "Certificate", "manufacturing-logistics-certificate"]
+        ]},
+        { "name": "Welding", "programs": [
+          ["Welding Technology", "AAS", "welding-technology-aas"],
+          ["Welding Technology", "Advanced Certificate", "welding-technology-advanced-certificate"],
+          ["Manufacturing Technology: Welding II", "Advanced Certificate", "manufacturing-technology-welding-ii-advanced-certificate"],
+          ["Intermediate Manufacturing Welding", "Advanced Certificate", "intermediate-manufacturing-welding-advanced-certificate"],
+          ["Manufacturing Welding I", "Certificate", "manufacturing-welding-i-certificate"],
+          ["Basic Manufacturing Welding", "Certificate", "basic-manufacturing-welding-certificate"],
+          ["Shielded Metal-Arc All Positions", "Certificate", "shielded-metal-arc-all-positions-certificate"],
+          ["Tungsten Inert Gas and Metallic Inert Gas", "Certificate", "tungsten-inert-gas-and-metallic-inert-gas-certificate"],
+          ["Pipe Welding", "Certificate", "pipe-welding-certificate"],
+          ["Maintenance Welding", "Certificate", "maintenance-welding-certificate"]
+        ]}
+      ]
+    }
+  ]
+}
